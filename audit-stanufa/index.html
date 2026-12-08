@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудит stanufa.ru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  агентская презентация: уверенно, коротко, без украшений
+   IDEA   модули: белые карточки с текстом и цветные панели с картинками, как кейс в портфолио студии
+   PICTURE первый экран — карточка компании с логотипом и панель с сайтом в браузере и на телефоне
+   COLOUR подложка #ecebe8, белые карточки, панели: фирменный бордовый клиента #14125e (он же акцент) и тёплый серый #dedcd7
+   TYPE   Inter Tight: заголовки 600 с плотным межбуквенным, текст 400 15 px, подписи 12 px капсом серым
+   LAYOUT сетка 12 колонок, зазор 14 px, скругление 24 px; на телефоне модули в одну колонку */
+:root{color-scheme:light;
+--bg:#ecebe8;--card:#fff;--ink:#121212;--mute:#74736e;--soft:#a3a29d;--line:#e8e7e3;--panel:#dedcd7;--brand:#14125e;--acc:#14125e;
+--bad:var(--acc);--weak:var(--ink);--good:#a3a29d;
+--r:24px;--gap:14px;--f:"Inter Tight",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:440 15px/1.68 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+p{margin:0 0 16px;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:none;margin:0 auto;padding:var(--gap) 20px}
+.mods{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.card{background:var(--card);border-radius:var(--r);padding:clamp(26px,3.2vw,52px);display:flex;flex-direction:column}
+.pan{border-radius:var(--r);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(22px,3.6vw,56px)}
+.pan.brand{background:var(--brand)}.pan.grey{background:var(--panel)}
+.lab{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.h{font-weight:600;letter-spacing:-.022em;line-height:1.06;margin:0;text-wrap:balance}
+.brk{display:block;text-wrap:balance}
+@media (min-width:1001px){.mods>h2.t1+p{justify-self:end;align-self:end;text-align:right;margin:0;text-wrap:balance}}
+@media (max-width:700px){.brk{display:inline}.brk:not(:last-child)::after{content:" "}}
+@media (max-width:700px){.wrap,.nav{padding-left:10px;padding-right:10px}header.hero h1{font-size:clamp(18px,5.2vw,30px)}.scope-top .brk,.hero h1 .brk,.flow .brk{display:block}.scope-top .brk::after,.hero h1 .brk::after,.flow .brk::after{content:none}}
+p,li{text-wrap:pretty}
+.t1{font-size:clamp(40px,5.2vw,84px)}
+.t2{font-size:clamp(30px,3vw,48px)}
+.t3{font-size:clamp(22px,1.9vw,28px);letter-spacing:-.018em;line-height:1.12}
+.muted{color:var(--mute)}
+.sep{height:1px;background:var(--line);margin:28px 0}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:1/-1}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:40px;background:#f3f2ef;padding:14px 22px;font-size:13px;font-weight:500;text-decoration:none}
+/* первый экран */
+.hero .card{min-height:min(88vh,860px)}
+.cotop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.logo{background:#f6f3ee;border-radius:18px;padding:18px 20px;width:min(190px,48%)}
+.logo img{display:block;width:100%;height:auto}
+.coname{font-size:clamp(30px,2.6vw,40px);margin-top:clamp(28px,4vw,64px)}
+.hero h1{font-size:clamp(26px,2.3vw,44px);margin-top:36px;line-height:1.08}
+.hero .lead{font-size:16px;line-height:1.7;margin-top:28px}
+.score{display:flex;align-items:baseline;gap:14px;margin-top:auto;padding-top:28px}
+.score b{font-size:clamp(64px,6vw,96px);font-weight:600;letter-spacing:-.06em;line-height:.9;color:var(--acc)}
+.hero .pill{margin-top:18px;width:100%}
+.hero .logo{width:min(220px,70%)}
+.cohead{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.hero .sep{margin:36px 0}
+.codesc{font-size:14px;color:var(--mute)}
+.scope-top{margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:600;line-height:1.3;color:var(--brand);padding-left:14px;border-left:2px solid var(--brand)}
+.scope-top small{font-size:14px;font-weight:450;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:26px}
+.chips span{font-size:13px;font-weight:500;padding:8px 13px;border-radius:30px;background:#eceef7;color:var(--brand)}
+.why{font-size:15px;line-height:1.62;color:var(--mute);border-left:2px solid var(--brand);padding-left:14px;margin:0}
+.block .txt{display:flex;flex-direction:column}
+.block .txt .notes{margin-bottom:28px}
+.block .why{margin-top:auto}
+.shotc.phones-p{justify-content:center}
+.stage-v{position:relative;width:100%;max-width:980px;aspect-ratio:16/11}
+.browser{position:absolute;left:0;top:6%;width:84%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.browser .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#f1f0ed}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#d3d1cc}
+.browser img{display:block;width:100%;height:auto}
+.phone{position:relative;background:#0e0e10;border-radius:clamp(24px,14.5%,54px)/clamp(24px,6.7%,54px);padding:clamp(3px,1.5%,6px);box-shadow:0 0 0 1.5px #a7a9ad,0 0 0 2.5px #5d5f63,0 34px 60px -24px rgba(0,0,0,.55)}
+.phone .scr{position:relative;border-radius:clamp(21px,13%,48px)/clamp(21px,6%,48px);overflow:hidden;aspect-ratio:600/1300;background:#fff}
+.phone .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone::before{content:"";position:absolute;z-index:4;left:35%;top:2.1%;width:30%;height:0;padding-bottom:8.6%;border-radius:40px;background:#050506}
+.phone::after{content:"";position:absolute;right:-3.5px;top:24%;width:2px;height:9%;border-radius:2px;background:#8f9195}
+.stage-v .phone{position:absolute;right:0;bottom:0;width:min(260px,34%)}
+/* навигация */
+.nav{position:sticky;top:0;z-index:5;padding:var(--gap) 20px 0;max-width:none;margin:0 auto}
+.nav div{display:flex;gap:4px;overflow-x:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-radius:40px;padding:6px;white-space:nowrap}
+.nav a{flex:none;text-decoration:none;font-size:13px;color:var(--mute);padding:9px 14px;border-radius:30px}
+.nav a:hover{background:#f1f0ed;color:var(--ink)}
+/* оценки */
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.6em;gap:20px;align-items:center;padding:15px 0;border-top:1px solid var(--line);text-decoration:none}
+.row:first-child{border-top:0;padding-top:0}
+.row:hover .lbl{color:var(--acc)}
+.lbl{font-size:15px;font-weight:500}
+.track{height:4px;background:var(--line);position:relative;border-radius:2px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:2px}
+.track::after{content:"";position:absolute;left:70%;top:-6px;bottom:-6px;border-left:1px solid var(--soft)}
+.val{font-size:28px;font-weight:600;letter-spacing:-.04em;text-align:right;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:auto;padding-top:24px;font-size:13px;color:var(--mute)}
+.legend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.big-p{font-size:clamp(21px,1.9vw,28px);line-height:1.35;letter-spacing:-.01em;font-weight:500;max-width:30ch;text-wrap:pretty}
+/* разбор: блок = карточка с текстом + панель со скриншотом */
+.block{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.block .txt{grid-column:1/6;grid-row:1;background:var(--card);border-radius:var(--r);padding:clamp(26px,3.2vw,52px)}
+.block .shotc{grid-column:6/13;grid-row:1;background:var(--panel);border-radius:var(--r);padding:clamp(18px,3vw,44px);display:flex;align-items:center}
+.block .shotc .shot{width:100%;box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
+.bnum{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.bnum b{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.bnum b::before{content:"Блок "}
+.prio{font-size:12px;font-weight:500;padding:4px 11px;border-radius:20px;border:1px solid currentColor}
+.p1{background:var(--acc);border-color:var(--acc);color:#fff}.p2{color:var(--ink)}.p3{color:var(--mute)}
+.txt h3{font-size:clamp(24px,2.1vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.14;margin:0 0 22px}
+.role{color:var(--mute);font-size:14px;margin-bottom:22px}
+.shot{position:relative;margin:0;border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--acc);color:#fff;font:600 13px/28px var(--f);text-align:center;box-shadow:0 0 0 3px #fff;z-index:3}
+.pin.w{background:var(--ink)}.pin.g{background:#8e8d88}
+.notes{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:16px}
+.notes li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.62}
+.notes li span{width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font:600 11px/20px var(--f);text-align:center;margin-top:2px}
+.notes li span.w{background:var(--ink)}.notes li span.g{background:#8e8d88}
+.fix{background:#f4f3f0;border-radius:16px;padding:16px 18px}
+.fix .mono,.fix .lab{display:block;margin-bottom:6px;font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.fix ul{margin:0;padding-left:17px;font-size:14.5px}
+.fix li{margin-bottom:4px}
+/* телефон */
+.phones{display:flex;gap:clamp(18px,3vw,44px);justify-content:center;align-items:flex-start;width:100%}
+.phones .phone{width:260px;flex:none}
+.phones .phone:nth-child(2){margin-top:60px}
+.phones .loupe{flex:1 1 auto;min-width:0;max-width:420px;align-self:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
+.loupe figcaption{font-size:12px;color:var(--mute);padding:8px 12px;background:#fff}
+/* путь */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:28px}
+th,td{text-align:left;vertical-align:top;padding:15px 16px 15px 0;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+td.n{color:var(--soft);width:3em}
+td.q{font-weight:600}
+td.bad{color:var(--acc);font-weight:500}
+/* вывод и сроки */
+.cols p{font-size:14.5px;margin:12px 0 0}
+.plan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-top:28px}
+.stage{background:#f4f3f0;border-radius:18px;padding:22px}
+.stage .lab{color:var(--acc)}
+.stage h3{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:16px 0 8px}
+.stage p{font-size:13.5px;color:var(--mute);margin:0}
+.ptotal{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;margin-top:28px}
+.ptotal b{font-size:clamp(40px,4.4vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1}
+/* связаться */
+.cta{background:var(--acc);color:#fff}
+.cta .lab{color:rgba(255,255,255,.75)}
+.cta .h{font-size:clamp(30px,3.4vw,54px);line-height:1.08;margin:14px 0 auto;padding-bottom:40px}
+.cta p{font-size:16px}
+.cta .h{padding-bottom:36px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:14px;background:rgba(255,255,255,.1);border-radius:18px;padding:18px 20px;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.78)}
+.steps li::before{content:counter(st);grid-row:1/3;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--brand);font:600 15px/38px var(--f);text-align:center}
+.steps b{display:block;color:#fff;font-size:18px;font-weight:600;margin-bottom:4px}
+.cta-btn{align-self:flex-start;margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--brand);text-decoration:none;font-size:17px;font-weight:600;padding:18px 30px;border-radius:40px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.cta-btn:hover{background:#eceef7}
+.next{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.next li{background:rgba(255,255,255,.1);border-radius:16px;padding:16px 20px;font-size:14.5px;color:rgba(255,255,255,.78)}
+.next b{display:block;color:#fff;font-size:17px;font-weight:600;margin-bottom:4px}
+.author{position:relative;padding:0;overflow:hidden;color:#fff;aspect-ratio:16/9;max-height:820px;background:#4a4a4c}.au-media{position:absolute;inset:0}.au-ext{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}.au-media img{position:absolute;right:0;top:0;height:100%;width:auto}.au-media img,.au-ext{filter:contrast(1.15) saturate(1.05) brightness(.95)}
+.au-top{position:absolute;z-index:2;left:clamp(26px,3.2vw,56px);top:clamp(26px,3.2vw,56px);width:min(52%,740px)}
+.au-h{margin:0;max-width:none;font-size:clamp(44px,5.6vw,92px);font-weight:600;letter-spacing:-.045em;line-height:.95}
+.au-sub{margin:14px 0 0;font-size:clamp(17px,1.5vw,22px);color:rgba(255,255,255,.78)}
+.au-stats{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.au-stats li{padding:0 clamp(14px,1.6vw,24px);border-left:1px solid rgba(255,255,255,.3)}.au-stats li:first-child{padding-left:0;border-left:0}
+.au-stats b{display:block;font-size:clamp(44px,4.6vw,76px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.au-stats span{display:block;margin-top:8px;font-size:clamp(13px,1vw,15px);line-height:1.35;color:rgba(255,255,255,.78);text-wrap:balance}
+.au-row{display:flex;gap:clamp(20px,2.4vw,36px);align-items:stretch;margin-top:clamp(24px,3vw,44px)}
+.au-big{flex:none;display:flex;flex-direction:column;justify-content:center;padding-right:clamp(20px,2.4vw,36px);border-right:1px solid rgba(255,255,255,.3)}
+.au-big b{display:block;font-size:clamp(88px,9.6vw,156px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+.au-big span{display:block;margin-top:10px;font-size:clamp(13px,1vw,15px);color:rgba(255,255,255,.78)}
+.au-q{list-style:none;margin:0;padding:0;display:grid;gap:clamp(10px,1.1vw,16px)}
+.au-q b{display:block;font-size:clamp(16px,1.3vw,20px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.au-q span{display:block;margin-top:3px;font-size:clamp(13px,1vw,15px);line-height:1.35;color:rgba(255,255,255,.75)}
+.au-tx{position:absolute;left:clamp(26px,3.2vw,56px);bottom:clamp(26px,3.2vw,56px);z-index:2;width:min(44%,560px);padding:clamp(20px,2vw,30px);border-radius:24px;background:rgba(28,28,30,.42);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}
+.au-bd{margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.45;color:rgba(255,255,255,.86);text-wrap:pretty}
+.au-ct{display:flex;gap:8px;margin-top:20px}.au-pill{flex:1;display:inline-flex;justify-content:space-between;gap:10px;align-items:center;border-radius:40px;padding:11px 16px;font-size:14px;font-weight:600;text-decoration:none}.au-pill small{font-weight:400;font-size:13px;overflow-wrap:anywhere}.au-solid{background:#fff;color:#121212}.au-solid small{color:#6b6a65}.au-ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);color:#fff}.au-ghost small{color:rgba(255,255,255,.75)}
+@media(max-width:1100px){.author{aspect-ratio:auto;max-height:none;background:#111}.au-media{position:relative}.au-ext{display:none}.au-media img{position:relative;display:block;width:100%;height:auto}.au-media:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,#111 0%,rgba(17,17,17,0) 100%)}.au-top{position:relative;left:auto;top:auto;width:auto;margin:-90px 20px 0}.au-h{font-size:clamp(40px,9vw,64px)}.au-big b{font-size:96px}.au-tx{position:relative;left:auto;bottom:auto;width:auto;margin:28px 14px 14px;padding:20px}.au-ct{flex-direction:column}}
+.ways{gap:10px}
+.way{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--brand);color:#fff;border-radius:20px;padding:22px 24px;text-decoration:none;transition:background .15s}
+.way span{font-size:clamp(22px,2.2vw,32px);font-weight:600;letter-spacing:-.02em}
+.way small{font-size:13.5px;color:rgba(255,255,255,.85);text-align:right;overflow-wrap:anywhere}
+a.way:hover{background:#0b0a3f}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.foot{display:flex;gap:24px;justify-content:space-between;padding:10px 12px 26px;font-size:13px;color:var(--mute)}
+.foot p{max-width:80ch;margin:0}
+
+
+/* метки разделов на плашках */
+section.card>.lab:first-child,.ways>.lab:first-child,.bnum .lab{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#f1efeb;color:#6b6a65;padding:8px 14px;border-radius:30px;letter-spacing:.06em}
+section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
+/* диаграмма: главная сверху вниз */
+.pmap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:40px}
+.pm{display:flex;flex-direction:column;gap:10px}
+.pm .bar{height:96px;border-radius:14px;position:relative;display:flex;align-items:flex-end;padding:12px}
+.pm .bar b{font-size:12px;font-weight:600;color:#fff;opacity:.9}
+.pm.buy .bar{background:var(--brand)}
+.pm.b2b .bar{background:var(--ink)}
+.pm.both .bar{background:#cfccc6}.pm.both .bar b{color:var(--ink)}
+.pm .bar .star{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--brand);font:600 12px/22px var(--f);text-align:center}
+.pm h4{margin:4px 0 0;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.pm small{font-size:12.5px;line-height:1.45;color:var(--mute)}
+.pm small.no{color:var(--brand)}
+.pmap-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:13px;color:var(--mute)}
+.pmap-legend span{display:inline-flex;align-items:center;gap:8px}
+.pmap-legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.pmap-legend .s{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--brand);font:600 10px/16px var(--f);text-align:center;font-style:normal}
+.main-txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+.main-txt p{margin:0}
+/* диаграмма: итог проверок */
+.ckbar{display:flex;gap:6px;margin-top:32px;height:14px}
+.ckbar i{border-radius:7px}
+.ckbar .ok{background:#cfccc6}.ckbar .mid{background:#8f93c4}.ckbar .bad{background:var(--brand)}
+.ckbar-l{display:flex;gap:6px;margin-top:10px;font-size:13px;color:var(--mute)}
+.ckbar-l span b{color:var(--ink);font-weight:600;margin-right:4px}
+
+
+/* охват аудита и факты в находке */
+.scope{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.scope-t{align-self:flex-start;line-height:1.35;border-radius:18px !important;font-size:13px;font-weight:600;padding:8px 14px;border-radius:30px;background:#eceef7;color:var(--brand)}
+.facts-l{margin:0 0 24px;padding:20px;border-radius:18px;background:#f2f3f8}
+.facts-l .lab{display:block;margin-bottom:12px}
+.facts-l .chips{margin:0;padding:0}
+.facts-l .chips span{background:#fff}
+/* телефон: единый реалистичный макет со статус-баром */
+.phone{container-type:inline-size}
+.phone .scr{padding-top:11.5cqw;background:var(--sb,#fff)}
+.phone .scr::before{content:"9:41";position:absolute;z-index:3;top:0;left:0;height:11.5cqw;padding-left:11cqw;display:flex;align-items:center;font:600 4.4cqw/1 -apple-system,"SF Pro Text",system-ui,sans-serif;color:var(--sbt,#0b0b0c);letter-spacing:-.01em}
+.phone .scr::after{content:"";position:absolute;z-index:3;top:4cqw;right:7.5cqw;width:18cqw;height:3.6cqw;background:var(--sbi) no-repeat center/contain}
+.phone{--sbi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 13'%3E%3Cg fill='%230b0b0c'%3E%3Crect x='0' y='8' width='3' height='4' rx='1'/%3E%3Crect x='5' y='6' width='3' height='6' rx='1'/%3E%3Crect x='10' y='3.5' width='3' height='8.5' rx='1'/%3E%3Crect x='15' y='1' width='3' height='11' rx='1'/%3E%3Cpath d='M30.5 3.2a9.6 9.6 0 0 1 6.6 2.6l1.3-1.3a11.4 11.4 0 0 0-15.8 0l1.3 1.3a9.6 9.6 0 0 1 6.6-2.6zm0 3.6a6 6 0 0 1 4.1 1.6l1.3-1.3a7.8 7.8 0 0 0-10.8 0l1.3 1.3a6 6 0 0 1 4.1-1.6zm0 3.6c.7 0 1.3.3 1.7.7L30.5 12.8l-1.7-1.7c.4-.4 1-.7 1.7-.7z'/%3E%3Crect x='42.5' y='1' width='22' height='11' rx='3.2' fill='none' stroke='%230b0b0c' stroke-opacity='.4'/%3E%3Crect x='44.5' y='3' width='16' height='7' rx='1.6'/%3E%3Cpath d='M66 4.6v3.8c.8-.3 1.3-1 1.3-1.9s-.5-1.6-1.3-1.9z' fill-opacity='.4'/%3E%3C/g%3E%3C/svg%3E")}
+.phone.dark{--sb:#2a2a8a;--sbt:#fff}
+.phone.dark .scr::after{filter:invert(1)}
+.phone::before{left:35cqw;top:3.6cqw;width:30cqw;height:8.4cqw;padding:0}
+.phone .scr{aspect-ratio:390/889}.phone .scr img{height:100%}
+/* выводы */
+.ers{margin-top:36px;border-top:1px solid var(--line)}
+.er{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 130px;gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.er b{font-size:clamp(17px,1.4vw,20px);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.er p{margin:0;color:#4a4945}
+.er span{justify-self:start;font-size:13px;font-weight:500;padding:6px 12px;border-radius:30px;background:#eceef7;color:var(--brand)}
+.er.eh{padding:14px 0}.er.eh b,.er.eh p,.er.eh span{font-size:12px;font-weight:500;color:var(--mute);background:none;padding:0;letter-spacing:.04em;text-transform:uppercase}
+#sum .rec{display:block;background:var(--brand);color:#fff}#sum .rec .lab{color:#fff;opacity:.75}.rec h3{max-width:none}
+.concl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:36px}
+.cc{background:#f4f3f0;border-radius:20px;padding:clamp(22px,2.4vw,34px)}
+.cc b{display:block;font-size:clamp(19px,1.6vw,23px);font-weight:600;letter-spacing:-.015em;line-height:1.22;margin-bottom:12px}
+.cc p{margin:0;font-size:15px;color:#4a4945}
+.rec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);margin-top:var(--gap);background:#eceef7;color:var(--brand);border-radius:20px;padding:clamp(24px,3vw,44px)}
+.rec .lab{color:var(--brand);opacity:.6;display:block;margin-bottom:14px}
+.rec h3+p{margin:16px 0 0;font-size:15.5px;color:#3d3f75;max-width:44ch}
+.rec h3{margin:0;font-size:clamp(24px,2.4vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.12}
+.rec ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rec li{position:relative;padding-left:26px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.rec li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.bnum .lost{font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:30px;background:#eceef7;color:var(--brand);white-space:nowrap}
+#sum .rec{margin-top:18px}
+.scope-note{margin:22px 0 0;font-size:14.5px;color:var(--mute);max-width:80ch}
+/* главное: две дорожки */
+.lanes-wrap{margin-top:40px}
+.lanes{display:grid;grid-template-columns:104px repeat(8,minmax(0,1fr));grid-template-rows:96px 96px;gap:8px}
+.lane-l{align-self:center;font-size:13px;font-weight:500;color:var(--mute)}
+.lane-l.l1{grid-column:1;grid-row:1}.lane-l.l2{grid-column:1;grid-row:2}
+.lane-bg{background:#f4f3f0;border-radius:16px;z-index:0}
+.lane-bg.l1{grid-column:2/-1;grid-row:1}.lane-bg.l2{grid-column:2/-1;grid-row:2}
+.ln{position:relative;z-index:1;margin:10px 4px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;padding:10px 14px;font-size:14px;font-weight:600;line-height:1.22;grid-column:calc(var(--i) + 1);min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.ln b{font-size:11.5px;font-weight:500;opacity:.7;margin-bottom:4px}
+.ln.buy{background:var(--brand);color:#fff;grid-row:1}
+.ln.b2b{background:var(--ink);color:#fff;grid-row:2}
+.ln.both{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #cfccc6;grid-row:1/3}
+@media(max-width:900px){
+.lanes{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(8,64px);column-gap:8px;row-gap:0}
+.lane-l{text-align:center;padding-bottom:8px}
+.lane-l.l1{grid-column:1;grid-row:1}.lane-l.l2{grid-column:2;grid-row:1}
+.lane-bg.l1{grid-column:1;grid-row:2/-1}.lane-bg.l2{grid-column:2;grid-row:2/-1}
+.ln{grid-row:calc(var(--i) + 1);margin:5px 8px;padding:8px 12px;font-size:13.5px}
+.ln.buy{grid-column:1;grid-row:calc(var(--i) + 1)}.ln.b2b{grid-column:2;grid-row:calc(var(--i) + 1)}.ln.both{grid-column:1/3;grid-row:calc(var(--i) + 1)}
+}
+.lanes-note{margin:28px 0 0;font-size:16px;max-width:70ch}
+/* концепт: было-стало и заголовки под задачу */
+.icap{margin:22px auto 0;max-width:none;text-align:center;color:rgba(255,255,255,.72);font-size:14.5px}
+.icols2{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);margin-top:clamp(36px,4vw,64px)}
+.ba{list-style:none;margin:0;padding:0}
+.ba li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14.5px;line-height:1.45}
+.ba li.bah{border-top:0;padding-top:0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.ba li.bah .was,.ba li.bah .now{color:rgba(255,255,255,.5);font-weight:500;text-decoration:none}
+.ba b{font-weight:600}
+.ba .was{color:rgba(255,255,255,.55);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
+.ba .now{color:#fff;font-weight:550}
+.tvars{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tvars li{position:relative;background:rgba(255,255,255,.07);border-radius:16px;padding:16px 18px}
+.tvars .tk{display:block;font-size:12px;font-weight:500;color:#e8c063;margin-bottom:6px}
+.tvars b{display:block;font-size:18px;font-weight:600;line-height:1.28;letter-spacing:-.01em}
+.tvars .tb{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:30px;background:#fff;color:#0d0c45}
+.tvars em{position:absolute;top:16px;right:18px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.gain{--tp:clamp(20px,2vw,28px)}
+.gt{padding:var(--tp)}
+.gkey{margin-top:var(--gap);background:#fff;color:var(--ink);border-radius:20px;padding:clamp(30px,3vw,44px) var(--tp);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--gap) + 2 * var(--tp));align-items:baseline}
+.gkey .lab{grid-column:1;color:var(--brand);margin:0}
+.gkey p{grid-column:2/4;margin:0;font-size:clamp(22px,2.2vw,32px);font-weight:600;line-height:1.22;letter-spacing:-.02em;color:var(--brand);text-wrap:balance}
+.gain .mods p,.gain .h{text-wrap:balance}
+.gain>.mods{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--gap) + 2 * var(--tp));padding:0 var(--tp)}
+.gain>.mods .h{grid-column:1/3}.gain>.mods p{grid-column:3/4}
+.gain>.lab:first-child{margin-left:var(--tp)}
+/* что вы получите */
+.gain{grid-column:1/-1;background:var(--brand);color:#fff;border-radius:var(--r);padding:clamp(26px,4vw,64px);display:flex;flex-direction:column}
+.gain>.lab:first-child{align-self:flex-start;background:rgba(255,255,255,.14);color:#fff;padding:8px 14px;border-radius:30px;letter-spacing:.06em}
+.gain .h{color:#fff}
+.gain .mods p{color:rgba(255,255,255,.75)}
+.gts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(32px,4vw,56px)}
+.gt{background:rgba(255,255,255,.08);border-radius:20px;padding:clamp(20px,2vw,28px);display:flex;flex-direction:column}
+.gn{font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.g0{margin:8px 0 0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)}
+.gn.g2{padding-top:22px;border-top:1px solid rgba(255,255,255,.16);color:#e8c063}
+.gi{display:block;width:34px;height:34px;color:#e8c063;margin-bottom:clamp(28px,3vw,44px)}.gi svg{display:block;width:100%;height:100%}
+.g1{margin:0;font-size:20px;font-weight:600;line-height:1.25;color:#fff;text-wrap:balance}
+.g3{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.75);text-wrap:pretty}
+.gt .g0{margin-bottom:22px;min-height:4.4em}
+.gplus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.gplus div{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(20px,2vw,28px)}
+.gplus b{display:block;font-size:18px;font-weight:600;color:var(--brand);margin-bottom:6px;letter-spacing:-.01em}
+.gplus p{margin:0;font-size:14.5px;color:#4a4945}
+/* концепты: одно полотно */
+.ideas{grid-column:1/-1;background:#0d0c45;color:#fff;border-radius:var(--r);padding:clamp(26px,4vw,64px);display:flex;flex-direction:column}
+.ideas>.lab:first-child{align-self:flex-start;background:rgba(255,255,255,.12);color:#fff;padding:8px 14px;border-radius:30px;letter-spacing:.06em}
+.ideas .ih{margin-top:22px;align-items:end}
+.ideas .ih p{margin:0;color:rgba(255,255,255,.72)}
+.istage{position:relative;margin:clamp(36px,4vw,64px) auto 0;width:100%;max-width:1180px;aspect-ratio:16/9.6}
+.istage .browser{position:absolute;left:0;top:0;width:82%}
+.istage .phone{position:absolute;right:0;bottom:0;width:min(260px,23%)}
+.icols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--gap);margin-top:clamp(36px,4vw,64px)}
+.icol{background:rgba(255,255,255,.07);border-radius:20px;padding:clamp(22px,2.4vw,34px)}
+.icol .lab{display:block;color:rgba(255,255,255,.6);margin-bottom:20px}
+.icol h3{font-size:13px;font-weight:500;color:rgba(255,255,255,.6);margin:22px 0 10px;letter-spacing:0}
+.icol .lab+h3{margin-top:0}
+.ilist,.ivars{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ilist li{position:relative;padding-left:20px;font-size:15px;line-height:1.55}
+.ilist li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:#e8c063}
+.ivars em{display:inline-block;margin-left:6px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#e8c063;vertical-align:middle}
+.ibtns span.on{background:#2a2a8a;color:#fff}
+.ivars li{font-size:18px;font-weight:550;line-height:1.3;letter-spacing:-.01em}
+.ibtns{display:flex;flex-wrap:wrap;gap:6px}
+.ibtns span{font-size:13px;font-weight:500;padding:8px 14px;border-radius:30px;background:#fff;color:#0d0c45}
+.inote{margin:28px 0 0;color:rgba(255,255,255,.72);max-width:80ch}
+/* метрика в находках */
+.metr{margin-top:20px;background:#eceef7;border-radius:16px;padding:18px 20px;font-size:14.5px;line-height:1.6}
+.metr .lab{display:block;color:var(--brand);margin-bottom:8px}
+/* что я проверил */
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.ck{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;background:#f4f3f0;border-radius:18px;padding:20px 22px}
+.ck i{width:26px;height:26px;border-radius:50%;font:600 13px/26px var(--f);font-style:normal;text-align:center}
+.ck.ok i{background:#cfccc6;color:var(--ink)}
+.ck.bad i{background:var(--brand);color:#fff}
+.ck.mid i{background:#8f93c4;color:#fff}
+.ck b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.ck small{display:block;font-size:13.5px;color:var(--mute);margin-top:6px;line-height:1.5}
+.ck-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:13px;color:var(--mute)}
+.ck-legend span{display:inline-flex;align-items:center;gap:7px}
+.ck-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.invite{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;background:#eceef7;border-radius:18px;padding:20px 24px}
+.invite p{margin:0;font-size:15px;max-width:70ch}
+/* концепты */
+.idea .txt h3{margin-bottom:18px}
+.vars{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px;counter-reset:v}
+.vars li{counter-increment:v;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:14.5px;line-height:1.45}
+.vars li::before{content:counter(v);color:var(--soft);font-size:12.5px;font-weight:600;padding-top:1px}
+.vars-lab{display:block;margin:4px 0 8px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.btns span{font-size:13px;font-weight:500;padding:6px 12px;border-radius:30px;background:#f4f3f0}
+.idea .shotc .browser{position:relative;width:100%;top:0;box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
+.mock{container-type:inline-size;position:relative;aspect-ratio:16/10;background:#f8f6f4;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#3c2415}
+.mock .mh{position:absolute;left:0;right:0;top:0;height:9cqi;background:#fff;display:flex;align-items:center;gap:3cqi;padding:0 4cqi;border-radius:0 0 2.2cqi 2.2cqi;box-shadow:0 .4cqi 1.4cqi rgba(60,36,21,.08);z-index:2}
+.mock .mh img{width:13cqi;height:auto}
+.mock .mh nav{display:flex;gap:2.2cqi;font-size:1.35cqi;font-weight:500;margin-left:2cqi}
+.mock .mh .mb{margin-left:auto;font-size:1.3cqi;font-weight:600;padding:.9cqi 1.8cqi;border-radius:4cqi;border:.15cqi solid #e21e25;color:#e21e25}
+.mock .mt{position:absolute;left:6cqi;top:15cqi;width:50cqi;z-index:2}
+.mock .mt h4{margin:0;font-size:4.1cqi;line-height:1.06;font-weight:700;letter-spacing:-.02em}
+.mock .mt p{margin:2cqi 0 0;font-size:1.65cqi;line-height:1.45;max-width:none;color:#5b4639}
+.mock .fx{display:flex;gap:1cqi;margin-top:2.6cqi}
+.mock .fx span{flex:1;background:#fff;border-radius:1.4cqi;padding:1.2cqi 1.3cqi;font-size:1.25cqi;line-height:1.3;font-weight:500}
+.mock .fx b{display:block;font-size:1.9cqi;color:#e21e25;font-weight:700;margin-bottom:.3cqi}
+.mock .cb{display:flex;gap:1.2cqi;margin-top:3cqi}
+.mock .cb span{font-size:1.5cqi;font-weight:600;padding:1.5cqi 2.6cqi;border-radius:4cqi;border:.15cqi solid #3c2415}
+.mock .cb span:first-child{background:#e21e25;border-color:#e21e25;color:#fff}
+.mock .chip{display:inline-block;margin-top:2.4cqi;font-size:1.35cqi;font-weight:600;padding:.9cqi 1.6cqi;border-radius:3cqi;background:#fff;color:#23237a}
+.mock .pic{position:absolute;right:-2cqi;bottom:0;width:52cqi;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.mock .tag{position:absolute;right:2.4cqi;top:11.5cqi;z-index:3;font-size:1.2cqi;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#3c2415;color:#fff;padding:.6cqi 1.2cqi;border-radius:2cqi}
+@media(max-width:1000px){
+.gain>.mods{grid-template-columns:minmax(0,1fr);row-gap:16px}.gain>.mods .h,.gain>.mods p{grid-column:1}
+.gkey{grid-template-columns:minmax(0,1fr);row-gap:14px}.gkey .lab,.gkey p{grid-column:1}
+.icols2{grid-template-columns:minmax(0,1fr)}
+.gts{grid-template-columns:repeat(2,minmax(0,1fr))}.gplus{grid-template-columns:minmax(0,1fr)}
+.icols{grid-template-columns:minmax(0,1fr)}
+.pmap{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}
+.c4,.c5,.c6,.c7,.c8{grid-column:1/-1}
+.hero .card{min-height:0}
+.block .txt,.block .shotc{grid-column:1/-1;grid-row:auto}
+.block .shotc{grid-row:1}
+.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+.ba li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px}.ba li b{grid-column:1/-1}
+.gts{grid-template-columns:minmax(0,1fr)}.gt .g0{min-height:0}.gkey p{font-size:20px}
+:root{--r:18px;--gap:8px}
+.phones .phone{width:min(260px,46%)}
+.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.2em;gap:12px}.lbl{font-size:14px}.val{font-size:22px}
+.pin{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:11px;line-height:22px}
+.plan{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}
+
+.foot{flex-direction:column}
+.checks{grid-template-columns:minmax(0,1fr)}
+.pmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pm .bar{height:48px;padding:8px 10px}.pm .bar .star{top:50%;margin-top:-11px}
+.main-txt{grid-template-columns:minmax(0,1fr)}
+.concl{grid-template-columns:minmax(0,1fr)}.er{grid-template-columns:minmax(0,1fr);gap:8px}.er.eh{display:none}.rec{grid-template-columns:minmax(0,1fr)}
+.istage{aspect-ratio:auto;display:grid;gap:18px}.istage .browser,.istage .phone{position:relative;width:100%}.istage .phone{width:62%;margin:0 auto}
+.invite{padding:16px 18px}}
+@media(prefers-reduced-motion:no-preference){.track i{animation:grow .9s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{width:0}}}
+/* переключатель вкусов в концепте */
+.ideas{transition:background-color .5s ease}
+.istage img{transition:opacity .25s ease}
+.istage.swap img{opacity:.35}
+.flv{margin:clamp(28px,3vw,44px) auto 0;max-width:1180px;width:100%}
+.flv-t{margin:0 auto 14px;max-width:none;text-align:center;font-size:15px;color:rgba(255,255,255,.85)}
+.flv-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.flv-row button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:0;border-radius:18px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.72);font:500 13px/1.25 var(--f);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.flv-row button img{height:76px;width:auto;transition:transform .25s ease}
+.flv-row button:hover{background:rgba(255,255,255,.13);color:#fff}
+.flv-row button:hover img{transform:translateY(-4px)}
+.flv-row button.on{background:#fff;color:#121212}
+.flv-row button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:900px){.flv-row{grid-template-columns:repeat(4,minmax(0,1fr))}.flv-row button img{height:60px}}
+@media(prefers-reduced-motion:reduce){.ideas,.istage img,.flv-row button,.flv-row button img{transition:none}}
+
+.hero .logo{background:var(--brand);padding:16px 22px;width:min(200px,62%)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:40px}
+.flow div{border-radius:18px;padding:20px 22px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:#f3f2ef;font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.flow div b{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.flow .bad{background:var(--brand);color:#fff}.flow .bad b{color:rgba(255,255,255,.6)}
+.bnum{flex-wrap:wrap;row-gap:8px}.bnum .lab{white-space:nowrap}
+#concept,.ideas.rest{background:#1c1a7a}.ideas.rest{padding-top:clamp(26px,3vw,48px)}.ideas.rest .icols2{margin-top:0}
+.ideas .ba li{grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1.5fr)}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr))}.flow.three div{min-height:150px;font-size:20px}
+.sign{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:26px}.sign img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%}.sign span{display:flex;flex-direction:column;font-size:14px;line-height:1.3;color:var(--soft)}.sign b{font-weight:600;color:var(--ink,#111);font-size:15px}
+.gts.g3c{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow.three,.gts.g3c{grid-template-columns:1fr}.flow.three div{min-height:0}}
+
+/* пять концептов */
+.ktabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(28px,3vw,44px)}
+.ktabs button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border:0;border-radius:16px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);font:500 14px/1.25 var(--f);text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.ktabs button b{font-size:20px;font-weight:600;letter-spacing:-.02em;color:#fff}
+.ktabs button:hover{background:rgba(255,255,255,.15);color:#fff}
+.ktabs button[aria-selected="true"]{background:#fff;color:#2348F2}.ktabs button[aria-selected="true"] b{color:#2348F2}
+.ktabs button:focus-visible,.kscroll:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.kstage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,40px);align-items:end;margin-top:22px}
+.kstage .browser{position:relative;left:auto;top:auto;width:100%}
+.kb .kscroll{height:clamp(420px,46vw,640px);overflow-y:auto;scrollbar-width:thin;background:#fff}
+.kb .kscroll img{display:block;width:100%;height:auto}
+.kstage .phone{position:relative;width:100%}
+.kstage .phone .scr .kscroll{height:100%;overflow-y:auto;scrollbar-width:none}
+.kstage .phone .scr .kscroll::-webkit-scrollbar{display:none}
+.kstage .phone .scr .kscroll img{height:auto;object-fit:initial}
+.kinfo{display:grid;grid-template-columns:1.1fr 1.3fr .8fr;gap:clamp(18px,3vw,40px);margin-top:clamp(26px,3vw,40px);padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.kinfo .lab{display:block;color:rgba(255,255,255,.6);margin-bottom:12px}
+.kinfo h3{margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.15;letter-spacing:-.02em;font-weight:600}
+.kinfo ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.kinfo li{position:relative;padding-left:18px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.85)}
+.kinfo li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:#2348F2;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.kfs{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.kf{color:#fff;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}.kf:hover{border-color:#fff}
+.kto{margin:4px 0 22px}.kto .lab{display:block;margin-bottom:10px}
+.kto div{display:flex;flex-wrap:wrap;gap:8px}
+.kgo{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:#2348F2;color:#fff;border-radius:30px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
+.kgo b{font-weight:700}.kgo:hover{background:#1735c8}
+@media(max-width:900px){.ktabs{grid-template-columns:repeat(4,minmax(120px,1fr));overflow-x:auto;scrollbar-width:none}.kstage{grid-template-columns:minmax(0,1fr)}.kstage .phone{width:min(300px,78%);margin:0 auto}.kb .kscroll{height:360px}.kinfo{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ktabs button,.kgo{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap hero"><div class="mods">
+  <div class="card c5">
+    <div class="cohead"><div class="logo"><img src="logo.svg" alt="Группа компаний «СТАН»" width="790" height="444"></div><span class="codesc">Кровельные и фасадные материалы, Уфа</span></div>
+    <div class="sep"></div>
+    <span class="scope-top"><span><span class="brk">Аудит главной страницы</span><span class="brk">глазами нового покупателя</span></span><small><span class="brk">Десктопная и мобильная версии,</span><span class="brk">проверено 8&nbsp;декабря 2026</span></small></span>
+    <h1 class="h"><span class="brk">На stanufa.ru видно прайс-лист,</span><span class="brk">но не видно,</span><span class="brk">почему покупать у вас</span></h1>
+    <p class="lead muted">Постоянный клиент найдёт здесь цену и телефон. Новый покупатель из поиска или рекламы не поймёт, чем вы лучше, и не найдёт, где оставить заявку.</p>
+    <div class="sign"><img src="author-studio.jpg" alt="" width="96" height="96"><span><b>Михаил Тимофеев</b>веб-дизайнер</span></div>
+  </div>
+  <div class="pan brand c7">
+    <div class="stage-v">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="site-hero.jpg" alt="Первый экран stanufa.ru на компьютере" width="1440" height="760"></div>
+      <div class="phone"><div class="scr"><img src="m1.jpg" alt="Первый экран stanufa.ru на телефоне" width="780" height="1688"></div></div>
+    </div>
+  </div>
+</div></header>
+
+<nav class="nav"><div>
+  <a href="#main">Коротко</a><a href="#finds">Что я заметил</a><a href="#concept">Концепты</a><a href="#sum">Итог</a><a href="#gain">Что даст новый сайт</a><a href="#start">Как я работаю</a><a href="#contact">Связаться</a>
+</div></nav>
+
+<main class="wrap"><div class="mods">
+
+  <section class="card c12" id="main">
+    <span class="lab">Коротко</span>
+    <div class="mods" style="margin-top:22px;align-items:end">
+      <h2 class="h t1 c7">Три вывода</h2>
+      <p class="big-p c5" style="margin:0">Новый покупатель должен с первого экрана понять, почему выбрать «СТАН»</p>
+    </div>
+    <div class="flow three">
+      <div><b>Предложение</b><span><span class="brk">Главная — прайс-лист.</span><span class="brk">Чем вы лучше, не сказано</span></span></div>
+      <div class="bad"><b>Заявка</b><span><span class="brk">На главной нет кнопки заявки.</span><span class="brk">Рекламу вести некуда</span></span></div>
+      <div><b>Доверие</b>Сильные факты о компании спрятаны</div>
+    </div>
+  </section>
+
+  <section class="card c12" id="finds">
+    <span class="lab">Что я заметил</span>
+    <div class="mods" style="margin-top:14px;align-items:end">
+      <h2 class="h t1 c7">Четыре находки</h2>
+      <p class="muted c5" style="margin:0">Цифры на скриншотах совпадают с пунктами</p>
+    </div>
+  </section>
+
+  <article class="block" id="f1">
+    <div class="txt">
+      <div class="bnum"><span class="lab">01 · Предложение</span><span class="lost">Первый экран</span></div>
+      <h3>Металл ММК, «Северстали» и НЛМК спрятан под кнопкой «Дополнительная информация»</h3>
+      <ul class="notes"><li><span>1</span>Заголовок «Кровельные и фасадные материалы в Уфе» подходит любому магазину металла.</li><li><span>2</span>Лозунги «Доброе имя дороже богатства!» и «Нашли дешевле?» не говорят, что получит покупатель.</li><li><span>3</span>Прямые контракты с ММК, «Северсталью» и НЛМК и сертификаты комбинатов лежат в скрытом тексте. Он открывается серой кнопкой «Дополнительная информация» в самом низу главной, под карточкой «Теплицы».</li></ul>
+      <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="4"><b>4</b> Металл комбинатов</a></div></div>
+      <p class="why">Новый человек видит только прайс-лист и сравнивает вас по цене.</p>
+    </div>
+    <div class="shotc"><figure class="shot"><img src="home-all.jpg" alt="Главная целиком: заголовок, лозунг, 16 карточек товаров и кнопка «Дополнительная информация»" width="1440" height="1500"><span class="pin" style="left:28.5%;top:3.2%">1</span><span class="pin" style="left:76.5%;top:6.4%">2</span><span class="pin" style="left:49%;top:91.8%">3</span></figure></div>
+  </article>
+
+  <article class="block" id="f2">
+    <div class="txt">
+      <div class="bnum"><span class="lab">02 · Путь к заявке</span><span class="lost">Заявка</span></div>
+      <h3>На главной нет кнопки заявки</h3>
+      <ul class="notes"><li><span>1</span>На главной и в разделах каталога нет формы и кнопки «Оставить заявку». Телефоны и мессенджеры спрятаны в выпадающем меню контактов.</li><li><span>2</span>Заказ звонка, «Заказать замер» и WhatsApp появляются, только если открыть карточку товара.</li><li><span>3</span>У водостоков, доборных элементов и части профнастила написано «цена по запросу», а кнопки запроса рядом нет.</li></ul>
+      <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="2"><b>2</b> Расчёт без менеджера</a></div></div>
+      <p class="why">Человек из рекламы не находит кнопку и уходит. Клик оплачен, заявки нет.</p>
+    </div>
+    <div class="shotc"><figure class="shot"><img src="cat.jpg" alt="Раздел «Профнастил»: карточки с ценами и «цена по запросу», кнопки заявки нет" width="1440" height="760"><span class="pin" style="left:17.3%;top:34.5%">1</span><span class="pin" style="left:25%;top:63%">3</span></figure></div>
+  </article>
+
+  <article class="block" id="f3">
+    <div class="txt">
+      <div class="bnum"><span class="lab">03 · Выгоды</span><span class="lost">Преимущества</span></div>
+      <h3>Почему с вами удобно работать, написано только на странице «О компании»</h3>
+      <ul class="notes"><li><span>1</span>На странице «О компании» есть блок «Почему с нами удобно работать в долгую»: качество, комплектация под задачу, свои технологии, скорость поставки.</li><li><span>2</span>Это ровно то, что сравнивает новый покупатель: подберут ли всё под мой объект и как быстро привезут.</li><li><span>3</span>На главной этих причин нет, там только 16 карточек металла с ценами.</li></ul>
+      <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="1"><b>1</b> Весь дом одним заказом</a></div></div>
+      <p class="why">Кто не дошёл до «О компании», сравнивает вас только по цене.</p>
+    </div>
+    <div class="shotc"><figure class="shot"><img src="about-why.jpg" alt="«О компании»: блок «Почему с нами удобно работать в долгую» — качество, комплектация, технологии, скорость поставки" width="1440" height="760"><span class="pin" style="left:79.5%;top:8%">1</span></figure></div>
+  </article>
+
+  <article class="block" id="f4">
+    <div class="txt">
+      <div class="bnum"><span class="lab">04 · Доверие</span><span class="lost">Доказательства</span></div>
+      <h3>На главной нет ни одного готового объекта</h3>
+      <ul class="notes"><li><span>1</span>На главной нет объектов, отзывов и фото готовых крыш, фасадов и заборов.</li><li><span>2</span>Лучшее о компании — 20+ лет, ISO, контроль от рулона до объекта, видео цеха — на странице «О компании». Туда ведёт только меню «Информация» → «Миссия компании».</li></ul>
+      <div class="facts-l"><span class="lab">Что можно поставить на видное место</span><div class="chips"><span>20+ лет в Уфе</span><span>Сертификат ISO</span><span>Металл ММК, «Северсталь», НЛМК</span><span>Контроль от рулона до объекта</span><span>Видео цеха</span></div></div>
+      <div class="kto"><span class="lab">Как это решено в концепте</span><div><a class="kgo" href="#concept" data-k="3"><b>3</b> Опыт и свой цех</a></div></div>
+      <p class="why">Новому покупателю доказательства нужны сразу, иначе он выберет того, кто их показал.</p>
+    </div>
+    <div class="shotc"><figure class="shot"><img src="about.jpg" alt="Страница «О компании»: 20+ лет, ISO, опт, контроль от рулона до объекта, видео цеха" width="1440" height="940"><span class="pin" style="left:21.8%;top:60%">2</span></figure></div>
+  </article>
+
+  <section class="ideas" id="concept">
+    <span class="lab">Концепты</span>
+    <div class="mods ih">
+      <h2 class="h t1 c7">Четыре варианта главной</h2>
+      <p class="c5">Каждый закрывает свою находку. Макеты можно листать</p>
+    </div>
+    <div class="ktabs" role="tablist" aria-label="Концепты"><button role="tab" data-k="1" aria-selected="false"><b>1</b><span>Весь дом одним заказом</span></button><button role="tab" data-k="2" aria-selected="false"><b>2</b><span>Расчёт без менеджера</span></button><button role="tab" data-k="3" aria-selected="false"><b>3</b><span>Опыт и свой цех</span></button><button role="tab" data-k="4" aria-selected="false"><b>4</b><span>Металл комбинатов</span></button></div>
+<div class="kp" id="k-1" role="tabpanel" hidden>
+<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 1 на компьютере, можно листать"><img src="k-A2-d.jpg" alt="Концепт 1 «Весь дом одним заказом» на компьютере: Кровля, фасад и забор для вашего дома — одним заказом"></div></div>
+<div class="phone" style="--sb:#67768d;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 1 на телефоне, можно листать"><img src="k-A2-m.jpg" alt="Концепт 1 на телефоне"></div></div></div></div>
+<div class="kinfo"><div><span class="lab">Заголовок</span><h3>Кровля, фасад и забор для вашего дома — одним заказом</h3></div><div><span class="lab">Что в концепте</span><ul><li>Говорит с владельцем частного дома</li><li>Смета на весь дом с доставкой</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f3">03 · Выгоды спрятаны</a></div></div></div>
+</div>
+<div class="kp" id="k-2" role="tabpanel" hidden>
+<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 2 на компьютере, можно листать"><img src="k-A1-d.jpg" alt="Концепт 2 «Расчёт без менеджера» на компьютере: Посчитайте кровлю и фасад, не дожидаясь менеджера"></div></div>
+<div class="phone" style="--sb:#dde9f7;--sbt:#0b0b0c"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 2 на телефоне, можно листать"><img src="k-A1-m.jpg" alt="Концепт 2 на телефоне"></div></div></div></div>
+<div class="kinfo"><div><span class="lab">Заголовок</span><h3>Посчитайте кровлю и фасад, не дожидаясь менеджера</h3></div><div><span class="lab">Что в концепте</span><ul><li>Калькулятор на первом экране</li><li>Под заголовком — металл комбинатов, ISO, 20+ лет</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f2">02 · Нет кнопки заявки</a></div></div></div>
+</div>
+<div class="kp" id="k-3" role="tabpanel" hidden>
+<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 3 на компьютере, можно листать"><img src="k-B2-d.jpg" alt="Концепт 3 «Опыт и свой цех» на компьютере: Больше 20 лет делаем металл для крыш Уфы"></div></div>
+<div class="phone" style="--sb:#638db3;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 3 на телефоне, можно листать"><img src="k-B2-m.jpg" alt="Концепт 3 на телефоне"></div></div></div></div>
+<div class="kinfo"><div><span class="lab">Заголовок</span><h3>Больше 20 лет делаем металл для крыш Уфы</h3></div><div><span class="lab">Что в концепте</span><ul><li>Свой цех, ISO и 3 этапа контроля</li><li>Карточка «Пришлите размеры крыши»</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f4">04 · Нет доказательств</a></div></div></div>
+</div>
+<div class="kp" id="k-4" role="tabpanel" hidden>
+<div class="kstage"><div class="browser kb"><div class="bar"><i></i><i></i><i></i></div><div class="kscroll" tabindex="0" aria-label="Концепт 4 на компьютере, можно листать"><img src="k-B1-d.jpg" alt="Концепт 4 «Металл комбинатов» на компьютере: Металл ММК, «Северстали» и НЛМК — без посредников"></div></div>
+<div class="phone" style="--sb:#4f7cad;--sbt:#fff"><div class="scr"><div class="kscroll" tabindex="0" aria-label="Концепт 4 на телефоне, можно листать"><img src="k-B1-m.jpg" alt="Концепт 4 на телефоне"></div></div></div></div>
+<div class="kinfo"><div><span class="lab">Заголовок</span><h3>Металл ММК, «Северстали» и НЛМК — без посредников</h3></div><div><span class="lab">Что в концепте</span><ul><li>Скрытый довод стал заголовком</li><li>Выноски на фото: размер, толщина, контроль</li></ul></div><div><span class="lab">Закрывает находку</span><div class="kfs"><a class="kf" href="#f1">01 · Металл спрятан</a></div></div></div>
+</div>
+    <p class="icap">Это не готовый дизайн: цифры и формулировки уточняются в процессе глубокой работы</p>
+  </section>
+
+  <section class="card c12" id="sum">
+    <span class="lab">Выводы</span>
+    <div class="rec"><span class="lab">Итог</span><h3><span class="brk">«СТАН» — сильная компания</span><span class="brk">с прямыми поставками металла.</span><span class="brk">А главная показывает только прайс.</span><span class="brk">Постоянным клиентам этого хватает, новым — нет</span></h3></div>
+    <p class="scope-note">Это разбор главной. Остальные страницы разбираю на первом этапе проекта.</p>
+  </section>
+
+  <section class="gain" id="gain">
+    <span class="lab">Ради чего всё это</span>
+    <div class="mods" style="margin-top:22px;align-items:end">
+      <h2 class="h t1 c7">Что даст новый сайт</h2>
+      <p class="c5" style="margin:0">Сайт приводит новых покупателей, а не только обслуживает постоянных</p>
+    </div>
+    <div class="gts g3c"><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23l8-8 5 5 11-11"/><path d="M20 9h8v8"/></svg></i><p class="g1">Реклама, которая окупается</p><p class="g3">Человек из рекламы сразу видит предложение и кнопку заявки</p></div><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.5 6.5-6.5 2.5 2.5-6.5z"/></svg></i><p class="g1">Сайт говорит на языке покупателя</p><p class="g3">Частнику — расчёт на дом, стройке — объёмы и сроки, дилеру — условия опта</p></div><div class="gt"><i class="gi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18l3.2-9.6A2 2 0 0 1 10.1 7h11.8a2 2 0 0 1 1.9 1.4L27 18"/><path d="M5 18v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6h-6.5l-1.5 3h-6l-1.5-3z"/></svg></i><p class="g1">Заявки на расчёт</p><p class="g3">Вместо «цены по запросу» — «пришлите размеры, посчитаем»</p></div></div>
+    <div class="gkey"><span class="lab">Главная цель</span><p>Новые покупатели из поиска и рекламы</p></div>
+  </section>
+
+  <section class="card c12" id="start">
+    <span class="lab">Как я работаю</span>
+    <div class="mods" style="margin-top:14px;align-items:end">
+      <h2 class="h t1 c7">От брифа к запуску</h2>
+      <p class="muted c5" style="margin:0">На каждом этапе вы видите результат</p>
+    </div>
+    <div class="plan">
+      <div class="stage"><span class="lab">2 рабочих дня</span><h3>Бриф</h3><p>Изучаю ваш бизнес: продукт, покупателей, опт и цели сайта</p></div>
+      <div class="stage"><span class="lab">2 рабочих дня</span><h3>Анализ конкурентов</h3><p>Что показывают другие поставщики кровли и фасадов и чем вы сильнее</p></div>
+      <div class="stage"><span class="lab">5 рабочих дней</span><h3>Структура</h3><p>Карта сайта, прототип главной, тексты</p></div>
+      <div class="stage"><span class="lab">3 рабочих дня</span><h3>Концепты</h3><p>Два-три варианта первого экрана, выбираем направление</p></div>
+      <div class="stage"><span class="lab">1 неделя</span><h3>Дизайн</h3><p>Главная и ключевые страницы для компьютера и телефона</p></div>
+      <div class="stage"><span class="lab">по объёму сайта</span><h3>Вёрстка</h3><p>Сайт, формы, запуск. Срок зависит от объёма сайта</p></div>
+    </div>
+    <div class="ptotal"><b>4–5 недель</b><span class="muted">от брифа до запуска, срок вёрстки зависит от объёма сайта</span></div>
+  </section>
+
+  <section class="card cta c12" id="contact">
+    <span class="lab">Связаться</span>
+    <h2 class="h"><span class="brk">Вы отвечаете за качество</span><span class="brk">каждой поставки.</span><span class="brk">Пусть сайт продаёт так же надёжно</span></h2>
+    <ol class="steps">
+      <li><b>Созвон на 30 минут</b>Пройдём по разбору, отвечу на ваши вопросы</li>
+      <li><b>Покажу, с чего начать</b>Какие ошибки сильнее всего мешают сайту продавать и что даст результат быстрее всего</li>
+      <li><b>Пришлю предложение</b>Этапы, сроки и стоимость. Решение за вами</li>
+    </ol>
+  </section>
+  <section class="card author c12" id="author"><div class="au-media"><i class="au-ext"></i><img src="author-studio.jpg" alt="Михаил Тимофеев"></div><div class="au-top"><p class="au-h">Михаил Тимофеев</p><p class="au-sub">Веб-дизайнер</p><div class="au-row"><div class="au-big"><b>7</b><span>лет в веб-дизайне</span></div><ul class="au-q"><li><b>Погружаюсь в процессы</b><span>Сначала разбираюсь в вашем бизнесе, потом рисую</span></li><li><b>Заинтересован в результате</b><span>Мне важно, чтобы сайт работал и приносил заявки</span></li><li><b>Работаю по этапам</b><span>Так сроки не срываются</span></li></ul></div></div><div class="au-tx"><p class="au-bd">С такого разбора начинается каждый мой проект: сначала нахожу, где сайт теряет людей, потом предлагаю решения</p><div class="au-ct"><a class="au-pill au-solid" href="https://t.me/wauhau" target="_blank" rel="noopener">Telegram <small>@wauhau</small></a><a class="au-pill au-ghost" href="mailto:wauhau1@mail.ru">Почта <small>wauhau1@mail.ru</small></a></div></div></section>
+
+</div></main>
+
+<script>
+{const W=/(^|[\s(«"—\u00A0])([А-Яа-яЁёA-Za-z]{1,3}|\d+[+%]?)[ \t\r\n]+(?=\S)/g;
+const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1});
+for(let n;(n=tw.nextNode());){let v=n.nodeValue,o;do{o=v;v=v.replace(W,"$1$2\u00A0")}while(v!==o);n.nodeValue=v.replace(/[ \t\r\n]+(—)/g,"\u00A0$1")}
+document.querySelectorAll("h1,h2,h3,.lab,.brk,.g1,.ktabs span,.kf").forEach(e=>{const t=[...e.childNodes].filter(n=>n.nodeType===3&&n.nodeValue.trim()).pop();if(t)t.nodeValue=t.nodeValue.replace(/ (\S{1,6})\s*$/,"\u00A0$1")})}
+</script>
+<script>{const m=document.querySelector(".au-media");if(m){const im=m.querySelector("img"),ex=m.querySelector(".au-ext");const go=()=>{const c=document.createElement("canvas");c.width=1;c.height=48;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,0,0,24,im.naturalHeight,0,0,1,48);ex.style.backgroundImage=`url(${c.toDataURL()})`};im.complete?go():im.addEventListener("load",go)}}</script>
+<script>{const tabs=[...document.querySelectorAll('.ktabs button')];const show=k=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));document.querySelectorAll('.kp').forEach(p=>{p.hidden=p.id!=='k-'+k;p.querySelectorAll('.kscroll').forEach(x=>x.scrollTop=0)})};tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(b.dataset.k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.k)}})});document.querySelectorAll('.kgo').forEach(a=>a.addEventListener('click',()=>show(a.dataset.k)));show('1')}</script>
+</body>
+</html>

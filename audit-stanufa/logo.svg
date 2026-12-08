@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Layer_1" data-name="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 789.8 443.7">
+  <!-- Generator: Adobe Illustrator 29.0.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 186)  -->
+  <defs>
+    <style type="text/css">
+      .st1 {
+        fill: url(#goldPatternV11);
+        stroke: #d8a434;
+        stroke-width: 3.2;
+        stroke-opacity: .93;
+        filter: url(#goldGlowV11);
+        animation: goldPulseV11 6.8s ease-in-out infinite;
+      }
+
+      @keyframes goldPulseV11 {
+        0%, 100% {
+          stroke-opacity: .87;
+        }
+        50% {
+          stroke-opacity: 1;
+        }
+      }
+
+      .st0 {
+        fill: url(#grayGrad3);
+      }
+
+      .st0, .st1, .st2 {
+        fill-rule: evenodd;
+      }
+
+      .st3 {
+        fill: #fff;
+      }
+
+      .st4 {
+        fill: none;
+      }
+
+      .st2 {
+        fill: #333;
+      }
+    </style>
+
+    <linearGradient id="grayGrad3" data-name="gray-grad-3" x1="124.9" y1="294.5" x2="124.9" y2="280.7" gradientTransform="translate(-6646 2450.1) scale(56.4 -7.9)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#898989"/>
+      <stop offset=".5" stop-color="#ebecec"/>
+      <stop offset="1" stop-color="#9d9e9e"/>
+    </linearGradient>
+
+    <linearGradient id="goldBaseV11" x1="0" y1="0" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#70431a"/>
+      <stop offset=".14" stop-color="#9f6c2c"/>
+      <stop offset=".29" stop-color="#cda14b"/>
+      <stop offset=".4" stop-color="#efd893"/>
+      <stop offset=".47" stop-color="#fff4d1"/>
+      <stop offset=".56" stop-color="#e3c170"/>
+      <stop offset=".73" stop-color="#b88436"/>
+      <stop offset=".88" stop-color="#916026"/>
+      <stop offset="1" stop-color="#71441b"/>
+    </linearGradient>
+
+    <linearGradient id="goldSweepA11" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7a8" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#ffe7a8" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#ffe7a8" stop-opacity=".14"/>
+      <stop offset=".53" stop-color="#fffef1" stop-opacity=".72"/>
+      <stop offset=".6" stop-color="#ffd57c" stop-opacity=".36"/>
+      <stop offset=".66" stop-color="#91b8ff" stop-opacity=".18"/>
+      <stop offset=".76" stop-color="#ffe7a8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="goldSweepB11" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffeab3" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#ffeab3" stop-opacity="0"/>
+      <stop offset=".47" stop-color="#ffeab3" stop-opacity=".12"/>
+      <stop offset=".55" stop-color="#fffff7" stop-opacity=".68"/>
+      <stop offset=".62" stop-color="#ffcb72" stop-opacity=".32"/>
+      <stop offset=".68" stop-color="#89b2ff" stop-opacity=".16"/>
+      <stop offset=".78" stop-color="#ffeab3" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffeab3" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="goldSpotA11" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffef4" stop-opacity=".9"/>
+      <stop offset=".2" stop-color="#ffe8b0" stop-opacity=".42"/>
+      <stop offset=".38" stop-color="#ffc774" stop-opacity=".2"/>
+      <stop offset=".5" stop-color="#84adff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#fff6db" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="goldSpotB11" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffdf0" stop-opacity=".82"/>
+      <stop offset=".22" stop-color="#ffe2a2" stop-opacity=".38"/>
+      <stop offset=".45" stop-color="#ffb95f" stop-opacity=".16"/>
+      <stop offset=".58" stop-color="#8fb4ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#fff2cc" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="goldNoiseBands11" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f5e27" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#f2da92" stop-opacity=".17"/>
+      <stop offset=".23" stop-color="#8f5e27" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#f7e6b1" stop-opacity=".14"/>
+      <stop offset=".47" stop-color="#8f5e27" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#f1d68c" stop-opacity=".2"/>
+      <stop offset=".71" stop-color="#8f5e27" stop-opacity="0"/>
+      <stop offset=".84" stop-color="#f8e8b6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8f5e27" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="goldPatternV11" patternUnits="userSpaceOnUse" x="0" y="0" width="789.8" height="190">
+      <rect x="0" y="0" width="789.8" height="190" fill="url(#goldBaseV11)"/>
+
+      <rect x="-500" y="0" width="1400" height="190" fill="url(#goldNoiseBands11)" opacity=".28">
+        <animate attributeName="x" values="-500;-140;220;-500" dur="16.2s" repeatCount="indefinite"/>
+      </rect>
+
+      <rect x="-1380" y="-55" width="2580" height="320" fill="url(#goldSweepA11)" opacity=".32">
+        <animate attributeName="x" values="-1380;820;-1380" dur="13.5s" repeatCount="indefinite"/>
+      </rect>
+
+      <rect x="1250" y="-70" width="2520" height="330" fill="url(#goldSweepB11)" opacity=".38">
+        <animate attributeName="x" values="1250;-1520;1250" dur="15.4s" repeatCount="indefinite"/>
+      </rect>
+
+      <circle cx="130" cy="48" r="220" fill="url(#goldSpotA11)" opacity=".24" filter="url(#goldSpotBlurV11)">
+        <animate attributeName="cx" values="130;520;260;670;130" dur="12.8s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="48;64;120;72;48" dur="10.2s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="220;190;258;220" dur="9.8s" repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="640" cy="132" r="205" fill="url(#goldSpotB11)" opacity=".22" filter="url(#goldSpotBlurV11)">
+        <animate attributeName="cx" values="640;320;710;470;640" dur="14.8s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="132;92;58;128;132" dur="11.2s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="205;172;236;205" dur="10.6s" repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="370" cy="90" r="188" fill="url(#goldSpotA11)" opacity=".2" filter="url(#goldSpotBlurV11)">
+        <animate attributeName="cx" values="370;150;620;370" dur="16.4s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="90;58;136;90" dur="12.9s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="188;162;220;188" dur="10.1s" repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="520" cy="52" r="170" fill="url(#goldSpotB11)" opacity=".16" filter="url(#goldSpotBlurV11)">
+        <animate attributeName="cx" values="520;710;240;520" dur="14.6s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="52;96;36;52" dur="11.8s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="170;144;204;170" dur="9.3s" repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="270" cy="132" r="154" fill="url(#goldSpotA11)" opacity=".14" filter="url(#goldSpotBlurV11)">
+        <animate attributeName="cx" values="270;640;220;270" dur="17.2s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="132;74;122;132" dur="13.6s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="154;132;178;154" dur="10.4s" repeatCount="indefinite"/>
+      </circle>
+    </pattern>
+
+        <filter id="goldSpotBlurV11" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10.5"/>
+    </filter>
+
+    <filter id="goldGlowV11" x="-8%" y="-18%" width="116%" height="136%">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.2" flood-color="#f2d57c" flood-opacity=".24"/>
+      <feDropShadow dx="0" dy="0" stdDeviation=".58" flood-color="#fff8d6" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <polygon class="st4" points="462.9 302.5 462.9 302.4 462.5 302.4 429.7 364.5 462.9 364.5 496.2 364.5 464.4 302.5 462.9 302.5"/>
+  <path class="st3" d="M373.6,271.4h0c0-.1-14.2-.1-14.2-.1h0c0-.1-27.9-.1-27.9-.1h-137.3c.1,31.7,28.1,31.3,28.1,31.3h41.6l-.5,135.7h39.9v-135.6h42.3s6.9,0,13.8-3.7c7.1-3.9,14.2-11.6,14.2-27.4Z"/>
+  <polygon class="st3" points="746.8 271.1 746.8 335.1 643.7 335.1 643.7 271.1 603.8 271.1 603.8 438 643.7 438 643.7 368.2 746.8 368.2 746.8 438 786.7 438 786.7 271.1 746.8 271.1"/>
+  <path class="st3" d="M156.4,404.7c-2.3.1-4.8.1-7.6.1h-72.9c-5.7,0-10.6-.4-14.6-1.2-4.1-.8-7.4-2.3-10-4.4-2.5-2.1-4.5-5.2-5.7-9.3-1.2-4-1.9-9.2-1.9-15.4v-41.2c0-6.5.4-11.8,1.3-15.8.9-4.1,2.5-7.2,4.8-9.3,2.3-2.1,5.6-3.7,9.8-4.4,4.3-.8,9.7-1.1,16.4-1.1h78.2c.7-.3,1.5-.3,2.3-.1,0,0,27.9.4,28.1-31.3H42.3c-1.6.3-3.2.7-4.7.9-8.2,2-15,5.3-20,10.1-4.9,4.7-8.5,11-10.8,19.2-2.1,8.1-3.2,18.2-3.2,30.3v47.4c0,11.2.9,20.5,3.1,28.1,2,7.6,5.5,13.7,10.1,18.1,4.7,4.5,10.9,7.8,18.8,9.8,7.7,2,17.2,2.9,28.5,2.9h122.3c-.1-33.8-29.9-33.4-29.9-33.4Z"/>
+  <polygon class="st4" points="462.9 302.5 462.9 302.4 462.5 302.4 429.7 364.5 462.9 364.5 496.2 364.5 464.4 302.5 462.9 302.5"/>
+  <polygon class="st4" points="462.9 302.5 462.9 302.4 462.5 302.4 429.7 364.5 462.9 364.5 496.2 364.5 464.4 302.5 462.9 302.5"/>
+  <path class="st3" d="M492.8,271.1h-59.2l-74.1,140.1h0s-14.2,26.9-14.2,26.9h46.6l21.7-42h49.4c0-.1,49.5-.1,49.5-.1l21.4,42h46.8l-87.8-166.8ZM462.9,364.5h-33.3l32.9-62.1h.4c0,.1,1.5.1,1.5.1l31.8,62h-33.3Z"/>
+  <path class="st1" d="M6.1,164.9h76.3l20.8-58.3h113.7l19.4,58.3h81.8l20.8-58.3h113.7l19.4,58.3h84.6l20.8-58.3h113.7l19.4,58.3h73.5V34.5c0-15.3-11.1-30.5-27.7-30.5H33.9c-16.6,0-27.7,15.3-27.7,30.5v131.8h0v-1.4Z"/>
+  <path class="st2" d="M788.4,187.1h-87.4l-16.6-55.5h-95.7l-18,52.7h-109.6c-5.5-18-11.1-34.7-15.3-54.1h-94.3c-5.5,18-9.7,36.1-16.6,54.1h-111c-5.5-18-11.1-34.7-16.6-54.1h-95.7c-5.5,20.8-11.1,38.8-18,56.9H7.5v52.7h73.5c8.3-23.6,16.6-48.5,25-72.1h108.2c8.3,23.6,15.3,45.8,23.6,69.4h83.2l23.6-69.4h106.8c6.9,23.6,15.3,45.8,23.6,69.4h83.2c8.3-22.2,15.3-44.4,23.6-66.6h111c8.3,22.2,15.3,45.8,23.6,68h73.5v-52.7h0l-1.4,1.4Z"/>
+  <path class="st0" d="M787,180.1h-87.4l-16.6-55.5h-95.7l-18,52.7h-109.6c-5.5-18-11.1-34.7-15.3-54.1h-94.3c-5.5,18-9.7,36.1-16.6,54.1h-111c-5.5-18-11.1-34.7-16.6-54.1h-95.7c-5.5,20.8-11.1,38.8-18,56.9H6.1v52.7h73.5c8.3-23.6,16.6-48.5,25-72.1h108.2c8.3,23.6,15.3,45.8,23.6,69.4h83.2l23.6-69.4h106.8c6.9,23.6,15.3,45.8,23.6,69.4h83.2c8.3-22.2,15.3-44.4,23.6-66.6h111c8.3,22.2,15.3,45.8,23.6,68h73.5v-52.7l-1.4,1.4Z"/>
+  <path class="st4" d="M787,180.1h-87.4l-16.6-55.5h-95.7l-18,52.7h-109.6c-5.5-18-11.1-34.7-15.3-54.1h-94.3c-5.5,18-9.7,36.1-16.6,54.1h-111c-5.5-18-11.1-34.7-16.6-54.1h-95.7c-5.5,20.8-11.1,38.8-18,56.9H6.1v52.7h73.5c8.3-23.6,16.6-48.5,25-72.1h108.2c8.3,23.6,15.3,45.8,23.6,69.4h83.2l23.6-69.4h106.8c6.9,23.6,15.3,45.8,23.6,69.4h83.2c8.3-22.2,15.3-44.4,23.6-66.6h111c8.3,22.2,15.3,45.8,23.6,68h73.5v-52.7l-1.4,1.4Z"/>
+  <path class="st4" d="M-21.6-27.9"/>
+</svg>
