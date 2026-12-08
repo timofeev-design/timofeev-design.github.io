@@ -33,7 +33,7 @@ a{color:inherit}
 .brk{display:block;text-wrap:balance}
 @media (min-width:1001px){.mods>h2.t1+p{justify-self:end;align-self:end;text-align:right;margin:0;text-wrap:balance}}
 @media (max-width:700px){.brk{display:inline}.brk:not(:last-child)::after{content:" "}}
-@media (max-width:700px){.wrap,.nav{padding-left:10px;padding-right:10px}header.hero h1{font-size:clamp(20px,6.8vw,30px)}.scope-top .brk,.hero h1 .brk,.flow .brk{display:block}.scope-top .brk::after,.hero h1 .brk::after,.flow .brk::after{content:none}}
+@media (max-width:700px){.wrap,.nav{padding-left:10px;padding-right:10px}header.hero h1{font-size:clamp(20px,6.8vw,30px)}.scope-top .brk,.hero h1 .brk,.flow .brk,.ih .brk{display:block}.scope-top .brk::after,.hero h1 .brk::after,.flow .brk::after,.ih .brk::after{content:none}}
 p,li{text-wrap:pretty}
 .t1{font-size:clamp(40px,5.2vw,84px)}
 .t2{font-size:clamp(30px,3vw,48px)}
@@ -470,7 +470,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
 .kto div{display:flex;flex-wrap:wrap;gap:8px}
 .kgo{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:#2348F2;color:#fff;border-radius:30px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
 .kgo b{font-weight:700}.kgo:hover{background:#1735c8}
-@media(max-width:900px){.ktabs{grid-template-columns:repeat(4,minmax(120px,1fr));overflow-x:auto;scrollbar-width:none}.kstage{grid-template-columns:minmax(0,1fr)}.kstage .phone{width:min(300px,78%);margin:0 auto}.kb .kscroll{height:360px}.kinfo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.ktabs{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.ktabs button{min-height:76px}.kstage{grid-template-columns:minmax(0,1fr)}.kstage .phone{width:min(300px,78%);margin:0 auto}.kb .kscroll{height:360px}.kinfo{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.ktabs button,.kgo{transition:none}}
 </style>
 </head>
@@ -568,7 +568,7 @@ section.card.cta>.lab:first-child{background:rgba(255,255,255,.14);color:#fff}
     <span class="lab">Концепты</span>
     <div class="mods ih">
       <h2 class="h t1 c7">Четыре варианта главной</h2>
-      <p class="c5">Каждый закрывает свою находку. Макеты можно листать</p>
+      <p class="c5"><span class="brk">Каждый закрывает свою находку.</span><span class="brk">Макеты можно листать</span></p>
     </div>
     <div class="ktabs" role="tablist" aria-label="Концепты"><button role="tab" data-k="1" aria-selected="false"><b>1</b><span>Весь дом одним заказом</span></button><button role="tab" data-k="2" aria-selected="false"><b>2</b><span>Расчёт без менеджера</span></button><button role="tab" data-k="3" aria-selected="false"><b>3</b><span>Опыт и свой цех</span></button><button role="tab" data-k="4" aria-selected="false"><b>4</b><span>Металл комбинатов</span></button></div>
 <div class="kp" id="k-1" role="tabpanel" hidden>
